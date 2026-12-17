@@ -3,6 +3,131 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080c">
+  <meta name="color-scheme" content="dark">
+  <title>Prime · Время</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080c'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23dc9d64' stroke-width='1.6'/%3E%3Cpath d='M16 10.5V16l3.4 2' fill='none' stroke='%23dc9d64' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="bronze" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="320" y2="320">
+        <stop offset="0" stop-color="#ffe0bd"/>
+        <stop offset=".5" stop-color="#dc9d64"/>
+        <stop offset="1" stop-color="#b9743a"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main class="app">
+    <header class="top">
+      <div class="logo bronze sheen">Prime<small>время</small></div>
+      <button class="awake" id="awake" type="button" aria-pressed="true" title="Не давать экрану гаснуть">
+        <span class="awake-dot"></span><span id="awakeText">Экран не гаснет</span>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Режим">
+      <span class="tabs-thumb"></span>
+      <button role="tab" id="tab-sw" class="tab is-active" data-tab="sw" aria-selected="true">Секундомер</button>
+      <button role="tab" id="tab-tm" class="tab" data-tab="tm" aria-selected="false">Таймер</button>
+    </nav>
+
+    <!-- СЕКУНДОМЕР -->
+    <section class="panel is-active" id="panel-sw" aria-labelledby="tab-sw">
+      <div class="dial" id="swDial">
+        <svg class="dial-svg" viewBox="0 0 360 360" aria-hidden="true">
+          <defs><path id="mottoA" d="M180,180 m-166,0 a166,166 0 1,1 332,0 a166,166 0 1,1 -332,0"/></defs>
+          <g class="motto"><text><textPath href="#mottoA" textLength="1043" lengthAdjust="spacing">TRUST THE PROCESS · TRUST THE PROCESS · TRUST THE PROCESS · TRUST THE PROCESS · </textPath></text></g>
+          <g class="ticks" id="swTicks"></g>
+          <g transform="rotate(-90 180 180)">
+            <circle class="ring-track" cx="180" cy="180" r="140"/>
+            <circle class="ring-bar" id="swBar" cx="180" cy="180" r="140"/>
+            <g id="swDot" class="dot"><circle cx="320" cy="180" r="9" class="dot-halo"/><circle cx="320" cy="180" r="3.6"/></g>
+          </g>
+        </svg>
+        <div class="dial-center">
+          <div class="sw-time" id="swTime" aria-live="off">00:00<span class="cs">.00</span></div>
+          <div class="dial-sub" id="swLapNow">Круг 1 · 00:00.00</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn ghost" id="swLap" type="button" disabled>Круг</button>
+        <button class="btn primary" id="swToggle" type="button">Старт</button>
+        <button class="btn ghost" id="swReset" type="button" disabled>Сброс</button>
+      </div>
+
+      <div class="laps card" id="laps" hidden>
+        <div class="laps-head"><span>№</span><span>Круг</span><span>Общее</span></div>
+        <ol class="laps-list" id="lapsList"></ol>
+      </div>
+    </section>
+
+    <!-- ТАЙМЕР -->
+    <section class="panel" id="panel-tm" aria-labelledby="tab-tm">
+      <div class="dial" id="tmDial">
+        <svg class="dial-svg" viewBox="0 0 360 360" aria-hidden="true">
+          <defs><path id="mottoB" d="M180,180 m-166,0 a166,166 0 1,1 332,0 a166,166 0 1,1 -332,0"/></defs>
+          <g class="motto"><text><textPath href="#mottoB" textLength="1043" lengthAdjust="spacing">TRUST THE PROCESS · TRUST THE PROCESS · TRUST THE PROCESS · TRUST THE PROCESS · </textPath></text></g>
+          <g class="ticks" id="tmTicks"></g>
+          <g transform="rotate(-90 180 180)">
+            <circle class="ring-track" cx="180" cy="180" r="140"/>
+            <circle class="ring-bar" id="ringBar" cx="180" cy="180" r="140"/>
+            <g id="tmDot" class="dot"><circle cx="320" cy="180" r="9" class="dot-halo"/><circle cx="320" cy="180" r="3.6"/></g>
+          </g>
+        </svg>
+        <div class="dial-center">
+          <div class="tm-inputs" id="tmInputs">
+            <label><input id="tmH" inputmode="numeric" maxlength="2" value="00" aria-label="Часы"><small>ч</small></label>
+            <i>:</i>
+            <label><input id="tmM" inputmode="numeric" maxlength="2" value="05" aria-label="Минуты"><small>мин</small></label>
+            <i>:</i>
+            <label><input id="tmS" inputmode="numeric" maxlength="2" value="00" aria-label="Секунды"><small>сек</small></label>
+          </div>
+          <div class="dial-sub" id="tmStatus">Выберите время</div>
+        </div>
+      </div>
+
+      <div class="presets" id="presets">
+        <button type="button" data-min="1">1 мин</button>
+        <button type="button" data-min="5">5 мин</button>
+        <button type="button" data-min="10">10 мин</button>
+        <button type="button" data-min="15">15 мин</button>
+        <button type="button" data-min="25">25 мин</button>
+        <button type="button" data-min="45">45 мин</button>
+        <button type="button" data-min="60">1 час</button>
+      </div>
+
+      <div class="controls">
+        <span class="spacer"></span>
+        <button class="btn primary" id="tmToggle" type="button">Старт</button>
+        <button class="btn ghost" id="tmReset" type="button" disabled>Сброс</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div class="keys">
+        <span><kbd>Пробел</kbd> старт / пауза</span>
+        <span><kbd>L</kbd> круг</span>
+        <span><kbd>R</kbd> сброс</span>
+        <span><kbd>1</kbd><kbd>2</kbd> режим</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f4f0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0f" media="(prefers-color-scheme: dark)">
   <title>Prime · Время</title>
