@@ -74,7 +74,7 @@
     const g = $(id), NS = 'http://www.w3.org/2000/svg';
     for (let i = 0; i < 60; i++) {
       const a = i / 60 * 2 * Math.PI, big = i % 5 === 0;
-      const r1 = 150, r2 = big ? 158 : 154;
+      const r1 = 162, r2 = big ? 172 : 168;
       const l = document.createElementNS(NS, 'line');
       l.setAttribute('x1', 180 + Math.sin(a) * r1); l.setAttribute('y1', 180 - Math.cos(a) * r1);
       l.setAttribute('x2', 180 + Math.sin(a) * r2); l.setAttribute('y2', 180 - Math.cos(a) * r2);
@@ -82,6 +82,7 @@
       g.appendChild(l);
     }
   }
+  buildTicks('#swTicks'); buildTicks('#tmTicks');
   function setArc(bar, dot, frac) {
     frac = Math.min(1, Math.max(0, frac));
     bar.style.strokeDasharray = CIRC;
