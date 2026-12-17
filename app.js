@@ -82,29 +82,29 @@
       g.appendChild(l);
     }
   }
-  buildTicks('#swTicks'); buildTicks('#tmTicks');
   function setArc(bar, dot, frac) {
     frac = Math.min(1, Math.max(0, frac));
     bar.style.strokeDasharray = CIRC;
     bar.style.strokeDashoffset = CIRC * (1 - frac);
-    dot.setAttribute('transform', 'rotate(' + (frac * 360) + ' 180 180)');
+    if (dot) dot.setAttribute('transform', 'rotate(' + (frac * 360) + ' 180 180)');
   }
 
   /* =====================================================
      ВКЛАДКИ
      ===================================================== */
-  const tabsEl = $('.tabs');
+  const tabsEl = $('.nav');
   let activeTab = 'sw';
   function setTab(name) {
     activeTab = name;
     tabsEl.dataset.active = name;
     $$('.tab').forEach(t => {
       const on = t.dataset.tab === name;
-      t.classList.toggle('is-active', on);
+      t.classList.toggle('on', on);
       t.setAttribute('aria-selected', String(on));
     });
     $('#panel-sw').classList.toggle('is-active', name === 'sw');
     $('#panel-tm').classList.toggle('is-active', name === 'tm');
+    $('#pageTitle').textContent = name === 'sw' ? 'Секундомер' : 'Таймер';
     updateTitle();
   }
   $$('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
@@ -139,6 +139,9 @@
       worst = splits.indexOf(Math.max(...splits));
     }
     lapsList.innerHTML = '';
+    $('#stLaps').textContent = splits.length;
+    $('#stBest').textContent = splits.length ? fmtPlain(Math.min(...splits)) : '—';
+    $('#stWorst').textContent = splits.length > 1 ? fmtPlain(Math.max(...splits)) : '—';
     for (let i = splits.length - 1; i >= 0; i--) {
       const li = document.createElement('li');
       li.className = 'lap' + (i === best ? ' best' : '') + (i === worst ? ' worst' : '');
@@ -215,6 +218,10 @@
 
     const frac = tm.dur > 0 ? left / tm.dur : 0;
     setArc(ringBar, tmDot, tm.done ? 1 : frac);
+    const fmtDur = ms => { const t = Math.round(ms / 1000), h = Math.floor(t / 3600); return (h ? h + ':' : '') + pad(t / 60 % 60) + ':' + pad(t % 60); };
+    $('#stSet').textContent = fmtDur(tm.dur);
+    $('#stDone').textContent = Math.round((1 - frac) * 100) + '%';
+    $('#stEnd').textContent = tm.running ? new Date(tm.endAt).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : '—';
     ringWrap.classList.toggle('is-done', tm.done);
     ringWrap.classList.toggle('run', tm.running);
 
@@ -369,6 +376,8 @@
   $$('button').forEach(b => b.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); }));
 
   /* старт */
+  const dl = new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#dateLine').textContent = dl.charAt(0).toUpperCase() + dl.slice(1);
   if (tm.running && tmLeft() <= 0) { finish(); }
   setInputs(tm.done ? 0 : tmLeft());
   renderLaps(); renderSw(); renderTm(); updateTitle();
