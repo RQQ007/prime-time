@@ -29,10 +29,12 @@
       <div class="card dial-card">
         <div class="dial" id="swDial">
           <svg class="dial-svg" viewBox="0 0 360 360" aria-hidden="true">
+            <g class="ticks" id="swTicks"></g>
             <circle class="ring-inner" cx="180" cy="180" r="118"/>
             <g transform="rotate(-90 180 180)">
               <circle class="ring-track" cx="180" cy="180" r="140"/>
               <circle class="ring-bar" id="swBar" cx="180" cy="180" r="140"/>
+              <g id="swDot" class="dot"><circle cx="320" cy="180" r="4.5"/></g>
             </g>
           </svg>
           <div class="dial-center">
@@ -47,15 +49,25 @@
         </div>
       </div>
 
-      <div class="controls">
-        <button class="btn ghost" id="swLap" type="button" disabled>Круг</button>
-        <button class="btn primary" id="swToggle" type="button">Старт</button>
-        <button class="btn ghost" id="swReset" type="button" disabled>Сброс</button>
-      </div>
+      <div class="side">
+        <div class="controls">
+          <button class="btn ghost" id="swLap" type="button" disabled>Круг</button>
+          <button class="btn primary" id="swToggle" type="button">Старт</button>
+          <button class="btn ghost" id="swReset" type="button" disabled>Сброс</button>
+        </div>
 
-      <div class="laps card" id="laps" hidden>
-        <div class="laps-head"><span>№</span><span>Круг</span><span>Общее</span></div>
-        <ol class="laps-list" id="lapsList"></ol>
+        <div class="laps card" id="laps" hidden>
+          <div class="laps-head"><span>№</span><span>Круг</span><span>Общее</span></div>
+          <ol class="laps-list" id="lapsList"></ol>
+        </div>
+
+        <div class="card keys">
+          <div class="eyebrow">Горячие клавиши</div>
+          <div class="keys-row"><span><kbd>Пробел</kbd></span><span>Старт / пауза</span></div>
+          <div class="keys-row"><span><kbd>L</kbd></span><span>Новый круг</span></div>
+          <div class="keys-row"><span><kbd>R</kbd></span><span>Сброс</span></div>
+          <div class="keys-row"><span><kbd>1</kbd><kbd>2</kbd></span><span>Секундомер / таймер</span></div>
+        </div>
       </div>
     </section>
 
@@ -64,10 +76,12 @@
       <div class="card dial-card">
         <div class="dial" id="tmDial">
           <svg class="dial-svg" viewBox="0 0 360 360" aria-hidden="true">
+            <g class="ticks" id="tmTicks"></g>
             <circle class="ring-inner" cx="180" cy="180" r="118"/>
             <g transform="rotate(-90 180 180)">
               <circle class="ring-track" cx="180" cy="180" r="140"/>
               <circle class="ring-bar" id="ringBar" cx="180" cy="180" r="140"/>
+              <g id="tmDot" class="dot"><circle cx="320" cy="180" r="4.5"/></g>
             </g>
           </svg>
           <div class="dial-center">
@@ -88,20 +102,33 @@
         </div>
       </div>
 
-      <div class="presets" id="presets">
-        <button type="button" data-min="1">1 мин</button>
-        <button type="button" data-min="5">5 мин</button>
-        <button type="button" data-min="10">10 мин</button>
-        <button type="button" data-min="15">15 мин</button>
-        <button type="button" data-min="25">25 мин</button>
-        <button type="button" data-min="45">45 мин</button>
-        <button type="button" data-min="60">1 час</button>
-      </div>
+      <div class="side">
+        <div class="controls">
+          <span class="spacer"></span>
+          <button class="btn primary" id="tmToggle" type="button">Старт</button>
+          <button class="btn ghost" id="tmReset" type="button" disabled>Сброс</button>
+        </div>
 
-      <div class="controls">
-        <span class="spacer"></span>
-        <button class="btn primary" id="tmToggle" type="button">Старт</button>
-        <button class="btn ghost" id="tmReset" type="button" disabled>Сброс</button>
+        <div class="card presets-card">
+          <div class="eyebrow">Быстрый выбор</div>
+          <div class="presets" id="presets">
+            <button type="button" data-min="1">1 мин</button>
+            <button type="button" data-min="5">5 мин</button>
+            <button type="button" data-min="10">10 мин</button>
+            <button type="button" data-min="15">15 мин</button>
+            <button type="button" data-min="25">25 мин</button>
+            <button type="button" data-min="45">45 мин</button>
+            <button type="button" data-min="60">1 час</button>
+          </div>
+        </div>
+
+        <div class="card keys">
+          <div class="eyebrow">Горячие клавиши</div>
+          <div class="keys-row"><span><kbd>Пробел</kbd></span><span>Старт / пауза</span></div>
+          <div class="keys-row"><span><kbd>R</kbd></span><span>Сброс</span></div>
+          <div class="keys-row"><span><kbd>↑</kbd><kbd>↓</kbd></span><span>Значение в поле</span></div>
+          <div class="keys-row"><span><kbd>1</kbd><kbd>2</kbd></span><span>Секундомер / таймер</span></div>
+        </div>
       </div>
     </section>
   </main>
